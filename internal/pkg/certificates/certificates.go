@@ -4,8 +4,8 @@ import (
 	"bytes"
 	"embed"
 	"encoding/binary"
+	"io"
 	"io/fs"
-	"io/ioutil"
 	"log"
 	"math/big"
 	"os"
@@ -55,7 +55,7 @@ func loadPK1(path string, keyIdentifier uint64) {
 		log.Fatalf("error opening pk file: %s", err)
 	}
 	defer f.Close()
-	contents, err := ioutil.ReadAll(f)
+	contents, err := io.ReadAll(f)
 	if err != nil {
 		log.Fatalf("error reading pk file: %s", err)
 	}
@@ -84,7 +84,7 @@ func loadPK2(path string, keyIdentifier uint64) {
 		log.Fatalf("error opening pk file: %s", err)
 	}
 	defer f.Close()
-	contents, err := ioutil.ReadAll(f)
+	contents, err := io.ReadAll(f)
 	if err != nil {
 		log.Fatalf("error reading pk file: %s", err)
 	}
@@ -117,7 +117,7 @@ func init() {
 		return
 	}
 	defer f.Close()
-	contentsFirstGen, err := ioutil.ReadAll(f)
+	contentsFirstGen, err := io.ReadAll(f)
 	if err != nil {
 		log.Printf("error reading pk file: %s", err)
 		return
@@ -160,7 +160,7 @@ func init() {
 		return
 	}
 	defer f2.Close()
-	contentsSecondGen, err := ioutil.ReadAll(f2)
+	contentsSecondGen, err := io.ReadAll(f2)
 	if err != nil {
 		log.Printf("error reading pk file: %s", err)
 		return

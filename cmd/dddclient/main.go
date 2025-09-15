@@ -4,7 +4,7 @@ import (
 	"context"
 	"flag"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"log"
 	"os"
 
@@ -39,7 +39,7 @@ func main() {
 		log.Fatalf("error: could not dial: %s", err)
 	}
 
-	data, err := ioutil.ReadAll(os.Stdin)
+	data, err := io.ReadAll(os.Stdin)
 	if err != nil {
 		log.Fatalf("error: could not read stdin: %s", err)
 	}
