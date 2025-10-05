@@ -55,6 +55,7 @@ func loadPK1(path string, keyIdentifier uint64) {
 		log.Fatalf("error opening pk file: %s", err)
 	}
 	defer f.Close()
+
 	contents, err := io.ReadAll(f)
 	if err != nil {
 		log.Fatalf("error reading pk file: %s", err)
@@ -62,11 +63,13 @@ func loadPK1(path string, keyIdentifier uint64) {
 	if len(contents) != 194 {
 		log.Fatalf("error: pk file has wrong size: %v should be %v", len(contents), 194)
 	}
+
 	c := [194]byte{}
 	copy(c[:], contents)
 	cert := decoder.CertificateFirstGen{
 		Certificate: c,
 	}
+
 	err = cert.Decode()
 	if err != nil {
 		log.Printf("error: could not decode certificate: %v (skipping)", err)
@@ -106,6 +109,7 @@ func loadPK2(path string, keyIdentifier uint64) {
 }
 
 func init() {
+	log.Print("Loading certificates")
 	// root CA - this is the only file already decoded
 	// file structure
 	// 0..7: key identifier
@@ -113,18 +117,21 @@ func init() {
 	// 136..143: exponent e
 	f, err := getPks1Fs().Open("EC_PK.bin")
 	if err != nil {
-		log.Printf("error opening pk file: %s", err)
+		log.Printf("error opening pk file 'EC_PK.bin': %s", err)
 		return
 	}
 	defer f.Close()
+
 	contentsFirstGen, err := io.ReadAll(f)
 	if err != nil {
 		log.Printf("error reading pk file: %s", err)
 		return
 	}
+
 	if len(contentsFirstGen) != 144 {
 		log.Fatalf("error: root pk file has wrong size: %v should be %v", len(contentsFirstGen), 144)
 	}
+
 	var rootKeyIdentifier uint64
 	buf := bytes.NewBuffer(contentsFirstGen[0:8])
 	err = binary.Read(buf, binary.BigEndian, &rootKeyIdentifier)
